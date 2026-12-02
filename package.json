@@ -8,7 +8,7 @@
     "start": "electron .",
     "test": "node --test src/",
     "build:win": "electron-builder --win --x64",
-    "build:mac": "CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder --mac --universal",
+    "build:mac": "electron-builder --mac --universal",
     "packagePublish": "electron-builder --win --x64 --publish always"
   },
   "dependencies": {
@@ -36,7 +36,7 @@
       "icon": "assets/icon.ico"
     },
     "mac": {
-      "identity": null,
+      "identity": "61DAE81329F8E48E0015F7328CDEBDB3C3D67169",
       "gatekeeperAssess": false,
       "icon": "assets/icon.icns",
       "category": "public.app-category.utilities",
@@ -53,7 +53,11 @@
             "universal"
           ]
         }
-      ]
+      ],
+      "hardenedRuntime": true,
+      "entitlements": "build/entitlements.mac.plist",
+      "entitlementsInherit": "build/entitlements.mac.inherit.plist",
+      "notarize": false
     },
     "nsis": {
       "oneClick": true,
@@ -76,6 +80,9 @@
       "assets/**/*",
       "package.json",
       "node_modules/**/*"
-    ]
+    ],
+    "dmg": {
+      "sign": true
+    }
   }
 }

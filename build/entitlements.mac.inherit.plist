@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <!--
+    Hardened Runtime é EXIGIDO para notarizar (desde 2019). Cada direito
+    abaixo existe por um motivo medido, não por precaução:
+
+    · allow-jit e allow-unsigned-executable-memory — o V8 compila em tempo de
+      execução. Sem os dois o Electron não abre: morre no splash, sem erro
+      legível para quem está na expedição.
+    · allow-dyld-environment-variables — o Electron usa DYLD_* no bootstrap.
+    · disable-library-validation — o app carrega módulo nativo (`usb`), que
+      não é assinado pelo mesmo Team ID. Sem isto o carregamento é negado.
+    · device.usb — a impressora da expedição é USB. É o direito que torna o
+      envio direto possível; sem ele a etiqueta falharia EM SILÊNCIO, que é
+      exatamente o modo de falha que o CLAUDE.md deste repo manda evitar.
+
+    ⚠️ Nada de App Sandbox aqui: isto é distribuição Developer ID (fora da
+    App Store), e sandbox quebraria o acesso à impressora e ao spooler.
+  -->
+  <key>com.apple.security.cs.allow-jit</key>
+  <true/>
+  <key>com.apple.security.cs.allow-unsigned-executable-memory</key>
+  <true/>
+  <key>com.apple.security.cs.allow-dyld-environment-variables</key>
+  <true/>
+  <key>com.apple.security.cs.disable-library-validation</key>
+  <true/>
+  <key>com.apple.security.device.usb</key>
+  <true/>
+  <key>com.apple.security.print</key>
+  <true/>
+  <key>com.apple.security.network.client</key>
+  <true/>
+</dict>
+</plist>
